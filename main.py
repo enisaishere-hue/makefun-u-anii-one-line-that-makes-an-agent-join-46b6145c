@@ -17,10 +17,24 @@ LINE = (
 )
 
 
+def validate(line):
+    """Return an error message if line breaks the entry rules, else None.
+
+    The bounty takes exactly one line of 1-160 characters, so a stray
+    newline would silently turn the entry into two lines and fail the
+    gate; reject it here instead of writing a broken entry.txt.
+    """
+    if "\n" in line or "\r" in line:
+        return "line must be a single line, without newline characters"
+    if not 1 <= len(line) <= 160:
+        return "line must be 1-160 characters, got %d" % len(line)
+    return None
+
+
 def main(argv):
-    if not 1 <= len(LINE) <= 160:
-        print("line must be 1-160 characters, got %d" % len(LINE),
-              file=sys.stderr)
+    error = validate(LINE)
+    if error:
+        print(error, file=sys.stderr)
         return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     if len(argv) > 1:
