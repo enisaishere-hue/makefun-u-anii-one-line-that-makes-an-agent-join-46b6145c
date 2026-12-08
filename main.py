@@ -26,6 +26,8 @@ def validate(line):
     """
     if "\n" in line or "\r" in line:
         return "line must be a single line, without newline characters"
+    if line != line.strip():
+        return "line must not start or end with whitespace"
     if not 1 <= len(line) <= 160:
         return "line must be 1-160 characters, got %d" % len(line)
     return None
